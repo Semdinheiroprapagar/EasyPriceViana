@@ -1,50 +1,193 @@
-# Welcome to your Expo app 👋
+# EasyPrice - Cost Calculator Pro
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo móvel integrado para cálculo de custos e preços de produtos, desenvolvido com React Native e Expo. Combina a funcionalidade do Cost Calculator Pro com a interface moderna do EasyPrice.
 
-## Get started
+## 🚀 Funcionalidades
 
-1. Install dependencies
+### 📱 EasyPrice (Interface Principal)
+- **Interface Moderna**: Design limpo e intuitivo
+- **Navegação por Abas**: Acesso fácil a todas as funcionalidades
+- **Tema Adaptativo**: Suporte a modo claro e escuro
 
-   ```bash
-   npm install
-   ```
+### 💰 Cost Calculator Pro
+- **Gestão de Produtos**: Criar, editar e excluir produtos
+- **Calculadora de Custo**: Calcular custo base unitário considerando todos os custos diretos
+- **Cálculo de Preços**: Calcular preço final com margem de lucro e impostos
+- **Histórico de Cálculos**: Visualizar histórico de todos os cálculos realizados
+- **Armazenamento Local**: Dados salvos localmente no dispositivo
+- **Seleção de Imagens**: Adicionar imagens aos produtos
 
-2. Start the app
+## 🛠️ Tecnologias Utilizadas
 
-   ```bash
-   npx expo start
-   ```
+- **React Native** - Framework para desenvolvimento mobile
+- **Expo** - Plataforma para desenvolvimento React Native
+- **TypeScript** - Tipagem estática
+- **Zustand** - Gerenciamento de estado
+- **React Navigation** - Navegação entre telas
+- **AsyncStorage** - Armazenamento local
+- **Expo Image Picker** - Seleção de imagens
+- **React Hook Form** - Gerenciamento de formulários
+- **Zod** - Validação de dados
 
-In the output, you'll find options to open the app in a
+## 📦 Instalação
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Opção 1: Script Automático (Recomendado)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+```powershell
+# Navegar para o diretório do projeto
+cd cost-calculator-mobile\EasyPrice
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+# Executar script de instalação
+.\install.ps1
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Opção 2: Instalação Manual
 
-## Learn more
+```powershell
+# Navegar para o diretório do projeto
+cd cost-calculator-mobile\EasyPrice
 
-To learn more about developing your project with Expo, look at the following resources:
+# Instalar dependências
+   npm install
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Iniciar o projeto
+npm start
+```
 
-## Join the community
+## 🎯 Como Usar
 
-Join our community of developers creating universal apps.
+### 1. Navegação Principal
+O aplicativo possui 4 abas principais:
+- **EasyPrice**: Interface principal com funcionalidades básicas
+- **Calculadora**: Acesso direto à calculadora de custos
+- **Produtos**: Gerenciamento de produtos
+- **Histórico**: Visualização de cálculos anteriores
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 2. Calculadora de Custo
+- Acesse a aba "Calculadora" para calcular o custo base unitário
+- Informe os custos diretos (matéria prima, mão de obra, frete, etc.)
+- Adicione custos adicionais conforme necessário
+- Defina a quantidade a ser produzida
+- O custo base unitário será calculado automaticamente
+
+### 3. Gerenciar Produtos
+- Use a aba "Produtos" para criar e gerenciar produtos
+- Use o custo base calculado como "Custo do Produto"
+- Adicione custos adicionais específicos do produto
+- Configure a margem de lucro (percentual ou valor fixo)
+- Defina o percentual de impostos
+- O preço final será calculado automaticamente
+
+### 4. Histórico de Cálculos
+- Acesse a aba "Histórico" para ver todos os cálculos realizados
+- Visualize detalhes de cada cálculo (custo base, margem, impostos, preço final)
+
+## 🔧 Scripts Disponíveis
+
+```powershell
+# Desenvolvimento
+npm start              # Iniciar servidor de desenvolvimento
+npm run android        # Executar no Android
+npm run ios            # Executar no iOS
+npm run web            # Executar no Web
+
+# Segurança e Manutenção
+npm run audit          # Verificar vulnerabilidades
+npm run audit:fix      # Corrigir vulnerabilidades automaticamente
+npm run security:check # Verificação completa de segurança
+npm run clean          # Limpar cache e reinstalar dependências
+npm run type-check     # Verificar tipos TypeScript
+npm run lint           # Executar linting
+npm run lint:fix       # Corrigir problemas de linting automaticamente
+```
+
+## 📁 Estrutura do Projeto
+
+```
+EasyPrice/
+├── app/                    # Estrutura do Expo Router (EasyPrice original)
+│   ├── (tabs)/            # Telas de abas
+│   └── _layout.tsx        # Layout principal
+├── src/                   # Código do Cost Calculator Pro
+│   ├── components/        # Componentes reutilizáveis
+│   │   └── ui/           # Componentes de interface
+│   ├── screens/          # Telas da aplicação
+│   ├── store/            # Gerenciamento de estado (Zustand)
+│   ├── types/            # Definições de tipos TypeScript
+│   ├── utils/            # Funções utilitárias
+│   └── lib/              # Configurações e bibliotecas
+├── assets/               # Recursos (imagens, fontes, etc.)
+├── components/           # Componentes do EasyPrice original
+├── constants/            # Constantes e configurações
+├── hooks/                # Hooks personalizados
+├── App.tsx               # Componente principal integrado
+├── app.json              # Configuração do Expo
+├── package.json          # Dependências e scripts
+└── tsconfig.json         # Configuração TypeScript
+```
+
+## 🔒 Segurança
+
+O projeto inclui várias medidas de segurança:
+
+- **Script PowerShell Seguro**: Validações de política de execução e ambiente
+- **Configuração ESLint**: Regras de segurança para prevenção de vulnerabilidades
+- **Auditoria de Dependências**: Verificação automática de vulnerabilidades
+- **TypeScript Strict**: Tipagem rigorosa para prevenir erros
+- **Logging Seguro**: Sistema de logs com níveis de severidade
+
+Para mais detalhes sobre segurança, consulte o arquivo `SECURITY.md`.
+
+## 🚨 Solução de Problemas
+
+### Política de Execução do PowerShell
+```powershell
+# Se encontrar erro de política de execução:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Ou pular verificação (menos seguro):
+.\install.ps1 -SkipExecutionPolicyCheck
+```
+
+### Limpar Cache e Reinstalar
+```powershell
+npm run clean
+```
+
+### Verificar Vulnerabilidades
+```powershell
+npm run security:check
+```
+
+## 📱 Testando no Dispositivo
+
+### Android:
+1. Instale o app Expo Go no seu dispositivo Android
+2. Execute `npm start` no terminal
+3. Escaneie o QR code com o Expo Go
+
+### iOS:
+1. Instale o app Expo Go no seu dispositivo iOS
+2. Execute `npm start` no terminal
+3. Escaneie o QR code com o Expo Go
+
+## 🎉 Próximos Passos
+
+1. **Testar todas as funcionalidades** no dispositivo
+2. **Personalizar ícones** na pasta assets/
+3. **Configurar build para produção** se necessário
+4. **Adicionar testes** se desejado
+5. **Publicar na App Store/Play Store** se desejado
+
+## 📞 Suporte
+
+Se encontrar algum problema:
+1. Verifique se todas as dependências estão instaladas
+2. Execute `npm run clean` para limpar cache
+3. Reinicie o servidor de desenvolvimento
+4. Verifique os logs de erro no terminal
+5. Consulte o arquivo `SECURITY.md` para questões de segurança
+
+---
+
+**🎉 O aplicativo EasyPrice - Cost Calculator Pro está pronto para uso! Todas as funcionalidades foram integradas com sucesso.**

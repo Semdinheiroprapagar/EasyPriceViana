@@ -1,30 +1,32 @@
 {
   "expo": {
-    "name": "EasyPrice",
-    "slug": "EasyPrice",
+    "name": "EasyPrice - Cost Calculator Pro",
+    "slug": "easyprice-cost-calculator",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "easyprice",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "description": "Aplicativo para cálculo de custos e preços de produtos com interface moderna e funcionalidades avançadas.",
+    "keywords": ["cost", "calculator", "pricing", "business", "products"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.easyprice.costcalculator"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.easyprice.costcalculator"
     },
     "web": {
       "bundler": "metro",
-      "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
       [
         "expo-splash-screen",
         {
@@ -33,10 +35,25 @@
           "resizeMode": "contain",
           "backgroundColor": "#ffffff"
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O aplicativo precisa acessar suas fotos para adicionar imagens aos produtos."
+        }
+      ],
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
       ]
     ],
-    "experiments": {
-      "typedRoutes": true
+
+    "extra": {
+      "eas": {
+        "projectId": "easyprice-cost-calculator"
+      }
     }
   }
 }
